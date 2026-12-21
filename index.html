@@ -2,90 +2,114 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Расписание ЭБ-5-23</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#4a4a4a">
+    <meta name="description" content="Актуальное расписание занятий и сессии групп ЭБ-5-23.">
+    <title>Расписание · ЭБ-5-23</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <!-- Верхняя навигация -->
-    <div class="header-nav">
-        <div class="week-nav">
-            <button id="prevWeek" class="arrow-btn">‹</button>
-            <h1 class="current-week-title" id="weekTitle">Текущая неделя</h1>
-            <button id="nextWeek" class="arrow-btn">›</button>
-        </div>
-        <div class="group-select-wrapper">
-            <select id="groupSelect" class="group-select">
-                <option value="all">Все группы</option>
-                <option value="ЭБ-5-23-01">ЭБ-5-23-01</option>
-                <option value="ЭБ-5-23-02">ЭБ-5-23-02</option>
-            </select>
-        </div>
-        <button id="todayBtn" class="today-week-btn">↻ Текущая неделя</button>
-    </div>
+    <header class="header-nav">
+        <div class="header-inner">
+            <div class="brand-row">
+                <div class="brand-mark" aria-hidden="true">Р</div>
+                <div class="brand-copy">
+                    <span class="brand-overline">РАПНХиГС · САНКТ-ПЕТЕРБУРГ</span>
+                    <span class="brand-title">Учебный кабинет</span>
+                </div>
+                <span class="brand-course">ЭБ-5-23</span>
+            </div>
 
-    <main>
-        <!-- Вид списка расписания -->
+            <div class="header-controls">
+                <div class="week-nav">
+                    <button id="prevWeek" class="arrow-btn" type="button" aria-label="Предыдущая неделя">‹</button>
+                    <div class="week-title-wrap">
+                        <span class="control-caption">ПЕРИОД ОБУЧЕНИЯ</span>
+                        <h1 class="current-week-title" id="weekTitle">Текущая неделя</h1>
+                    </div>
+                    <button id="nextWeek" class="arrow-btn" type="button" aria-label="Следующая неделя">›</button>
+                </div>
+                <div class="filter-controls">
+                    <label class="group-select-wrapper">
+                        <span class="control-caption">УЧЕБНАЯ ГРУППА</span>
+                        <select id="groupSelect" class="group-select">
+                            <option value="all">Все группы</option>
+                            <option value="ЭБ-5-23-01">ЭБ-5-23-01</option>
+                            <option value="ЭБ-5-23-02">ЭБ-5-23-02</option>
+                        </select>
+                    </label>
+                    <button id="todayBtn" class="today-week-btn" type="button"><span aria-hidden="true">↻</span> Сегодня</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="page-main">
+        <div class="page-heading">
+            <div>
+                <span class="section-eyebrow">ВАШ УЧЕБНЫЙ ПЛАН</span>
+                <h2>Расписание занятий</h2>
+                <p>Все пары и важные даты в одном месте.</p>
+            </div>
+            <div class="live-indicator"><span></span> Учебный календарь</div>
+        </div>
+
         <div id="scheduleView">
-            <div id="scheduleList" class="schedule-list"></div>
+            <div id="scheduleList" class="schedule-list" aria-live="polite"></div>
         </div>
     </main>
 
     <footer id="changelogFooter" class="hidden">
         <div class="changelog-content">
-            <strong>🔄 Обновлено:</strong> <span id="updateDate"></span>
+            <strong>Обновлено:</strong> <span id="updateDate"></span>
             <ul id="updateChanges"></ul>
         </div>
     </footer>
 
-    <!-- Боковая панель календаря -->
-    <div id="calendarPanel" class="side-panel">
+    <div id="calendarPanel" class="side-panel" aria-label="Календарь">
         <div class="side-panel-content">
             <div class="side-panel-header">
-                <h2>📆 Календарь</h2>
-                <button class="close-btn" onclick="closeCalendar()">✕</button>
+                <div><span class="section-eyebrow">УЧЕБНЫЙ ПЛАН</span><h2>Календарь</h2></div>
+                <button class="close-btn" onclick="closeCalendar()" aria-label="Закрыть календарь">✕</button>
             </div>
             <div class="calendar-container">
                 <div class="calendar-header">
-                    <button id="prevMonth" class="nav-arrow">‹</button>
+                    <button id="prevMonth" class="nav-arrow" type="button" aria-label="Предыдущий месяц">‹</button>
                     <h2 id="calendarMonthTitle">Месяц</h2>
-                    <button id="nextMonth" class="nav-arrow">›</button>
+                    <button id="nextMonth" class="nav-arrow" type="button" aria-label="Следующий месяц">›</button>
                 </div>
                 <div id="calendarGrid" class="calendar-grid"></div>
             </div>
         </div>
     </div>
 
-    <!-- Боковая панель истории -->
-    <div id="historyPanel" class="side-panel">
+    <div id="historyPanel" class="side-panel" aria-label="История обновлений">
         <div class="side-panel-content">
             <div class="side-panel-header">
-                <h2>📋 История обновлений</h2>
-                <button class="close-btn" onclick="closeHistory()">✕</button>
+                <div><span class="section-eyebrow">ИЗМЕНЕНИЯ РАСПИСАНИЯ</span><h2>История обновлений</h2></div>
+                <button class="close-btn" onclick="closeHistory()" aria-label="Закрыть историю">✕</button>
             </div>
             <div id="historyContent" class="history-content"></div>
         </div>
     </div>
 
-    <!-- Затемнение фона -->
     <div id="overlay" class="overlay" onclick="closeAllPanels()"></div>
 
-    <!-- Круглые кнопки внизу -->
-    <div class="bottom-nav">
-        <button id="scheduleBtn" class="nav-btn active">
-            <span class="nav-icon">📅</span>
+    <nav class="bottom-nav" aria-label="Основная навигация">
+        <button id="scheduleBtn" class="nav-btn active" type="button">
+            <span class="nav-icon" aria-hidden="true">▦</span>
             <span class="nav-label">Расписание</span>
         </button>
-        <button id="calendarBtn" class="nav-btn">
-            <span class="nav-icon">📆</span>
+        <button id="calendarBtn" class="nav-btn" type="button">
+            <span class="nav-icon" aria-hidden="true">▣</span>
             <span class="nav-label">Календарь</span>
         </button>
-        <button id="historyBtn" class="nav-btn">
-            <span class="nav-icon">📝</span>
+        <button id="historyBtn" class="nav-btn" type="button">
+            <span class="nav-icon" aria-hidden="true">↻</span>
             <span class="nav-label">История</span>
         </button>
-    </div>
+    </nav>
 
-    <script src="script.js"></script>
+    <script src="script.js" defer></script>
 </body>
 </html>
