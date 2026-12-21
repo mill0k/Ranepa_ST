@@ -253,7 +253,7 @@ function renderScheduleList(data) {
     
     const today = new Date();
     const weekStart = new Date(today);
-    weekStart.setDate(today.getDate() - today.getDay() + 1 + (currentWeekOffset * 7));
+    weekStart.setDate(today.getDate() - ((today.getDay() + 6) % 7) + (currentWeekOffset * 7));
     const weekEnd = new Date(weekStart);
     weekEnd.setDate(weekStart.getDate() + 6);
     
@@ -485,7 +485,7 @@ function renderHistory() {
 function updateWeekTitle() {
     const today = new Date();
     const weekStart = new Date(today);
-    weekStart.setDate(today.getDate() - today.getDay() + 1 + (currentWeekOffset * 7));
+    weekStart.setDate(today.getDate() - ((today.getDay() + 6) % 7) + (currentWeekOffset * 7));
     const weekEnd = new Date(weekStart);
     weekEnd.setDate(weekStart.getDate() + 6);
     
@@ -502,7 +502,7 @@ function updateWeekTitle() {
 function updateWeekButtons() {
     const today = new Date();
     const weekStart = new Date(today);
-    weekStart.setDate(today.getDate() - today.getDay() + 1 + (currentWeekOffset * 7));
+    weekStart.setDate(today.getDate() - ((today.getDay() + 6) % 7) + (currentWeekOffset * 7));
     const weekEnd = new Date(weekStart);
     weekEnd.setDate(weekStart.getDate() + 6);
     
@@ -569,10 +569,10 @@ function closeAllPanels() {
 function getWeekOffsetForDate(targetDate) {
     const today = new Date();
     const currentWeekStart = new Date(today);
-    currentWeekStart.setDate(today.getDate() - today.getDay() + 1);
+    currentWeekStart.setDate(today.getDate() - ((today.getDay() + 6) % 7));
     
     const targetWeekStart = new Date(targetDate);
-    targetWeekStart.setDate(targetDate.getDate() - targetDate.getDay() + 1);
+    targetWeekStart.setDate(targetDate.getDate() - ((targetDate.getDay() + 6) % 7));
     
     const diffTime = targetWeekStart - currentWeekStart;
     const diffWeeks = Math.round(diffTime / (7 * 24 * 60 * 60 * 1000));
@@ -584,7 +584,7 @@ function getWeekOffsetForDate(targetDate) {
 document.getElementById('prevWeek').addEventListener('click', () => {
     const today = new Date();
     const weekStart = new Date(today);
-    weekStart.setDate(today.getDate() - today.getDay() + 1 + ((currentWeekOffset - 1) * 7));
+    weekStart.setDate(today.getDate() - ((today.getDay() + 6) % 7) + ((currentWeekOffset - 1) * 7));
     const weekEnd = new Date(weekStart);
     weekEnd.setDate(weekStart.getDate() + 6);
     
@@ -599,7 +599,7 @@ document.getElementById('prevWeek').addEventListener('click', () => {
 document.getElementById('nextWeek').addEventListener('click', () => {
     const today = new Date();
     const weekStart = new Date(today);
-    weekStart.setDate(today.getDate() - today.getDay() + 1 + ((currentWeekOffset + 1) * 7));
+    weekStart.setDate(today.getDate() - ((today.getDay() + 6) % 7) + ((currentWeekOffset + 1) * 7));
     
     const maxDate = currentMode === 'schedule' ? scheduleMaxDate : sessionMaxDate;
     
