@@ -26,7 +26,8 @@ const academicYear = {
 };
 
 function getCurrentPeriod(date = new Date()) {
-    const dateStr = date.toISOString().split('T')[0];
+    // Use local calendar date: toISOString() can shift the day in non-UTC time zones.
+    const dateStr = [date.getFullYear(), String(date.getMonth() + 1).padStart(2, '0'), String(date.getDate()).padStart(2, '0')].join('-');
     
     for (let key in academicYear) {
         const period = academicYear[key];
@@ -36,6 +37,12 @@ function getCurrentPeriod(date = new Date()) {
     }
     
     return null;
+}
+
+function escapeHTML(value) {
+    return String(value ?? '').replace(/[&<>\"']/g, char => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '\"': '&quot;', "'": '&#39;'
+    })[char]);
 }
 
 function isSessionPeriod(periodKey) {
@@ -264,7 +271,7 @@ function renderScheduleList(data) {
         container.innerHTML = `
             <div style="text-align:center; color: #757575; padding: 40px 20px;">
                 <p style="font-size: 1.1rem; margin-bottom: 8px;">📭 На этой неделе нет занятий</p>
-                <p style="font-size: 0.9rem; margin-bottom: 12px;">${periodName}</p>
+                <p style="font-size: 0.9rem; margin-bottom: 12px;">${escapeHTML(periodName)}</p>
                 <p style="font-size: 0.85rem;">${weekStart.getDate()}.${String(weekStart.getMonth()+1).padStart(2,'0')} — ${weekEnd.getDate()}.${String(weekEnd.getMonth()+1).padStart(2,'0')}</p>
             </div>
         `;
@@ -291,7 +298,7 @@ function renderScheduleList(data) {
             'Чт.': 'Четверг', 'Пт.': 'Пятница', 'Сб.': 'Суббота', 'Вс.': 'Воскресенье'
         };
         header.innerHTML = `
-            <span>${dayNames[dayData.dayName] || dayData.dayName}, ${dateKey}</span>
+            <span>${escapeHTML(dayNames[dayData.dayName] || dayData.dayName)}, ${escapeHTML(dateKey)}</span>
             ${isToday ? '<span style="font-size:0.8rem">📍 Сегодня</span>' : ''}
             ${isWeekend && !isToday ? '<span style="font-size:0.8rem; color:#f44336">Выходной</span>' : ''}
         `;
@@ -317,12 +324,12 @@ function renderScheduleList(data) {
             }
             
             lessonDiv.innerHTML = `
-                <div class="lesson-time">${lesson.time || '—'}</div>
+                <div class="lesson-time">${escapeHTML(lesson.time || '—')}</div>
                 <div class="lesson-details">
-                    <div class="lesson-subject">${lesson.subject || ''} ${badge}</div>
-                    <div class="lesson-type">${lesson.type || ''} | ${groups}</div>
-                    <div class="lesson-teacher">👤 ${lesson.teacher || 'Не указан'}</div>
-                    <div class="lesson-room">🚪 ${lesson.room || 'Не указана'}</div>
+                    <div class="lesson-subject">${escapeHTML(lesson.subject || '')} ${badge}</div>
+                    <div class="lesson-type">${escapeHTML(lesson.type || '')} | ${escapeHTML(groups)}</div>
+                    <div class="lesson-teacher">👤 ${escapeHTML(lesson.teacher || 'Не указан')}</div>
+                    <div class="lesson-room">🚪 ${escapeHTML(lesson.room || 'Не указана')}</div>
                 </div>
             `;
             dayBlock.appendChild(lessonDiv);
@@ -443,10 +450,10 @@ function renderCalendar() {
             const lessonInfo = document.createElement('div');
             lessonInfo.className = 'cal-lesson-info';
             lessonInfo.innerHTML = `
-                <div class="cal-time">${firstLesson.time || ''}</div>
-                <div class="cal-subject">${firstLesson.subject || ''}</div>
-                <div class="cal-type">${firstLesson.type || ''}</div>
-                <div class="cal-room">🚪${firstLesson.room || ''}</div>
+                <div class="cal-time">${escapeHTML(firstLesson.time || '')}</div>
+                <div class="cal-subject">${escapeHTML(firstLesson.subject || '')}</div>
+                <div class="cal-type">${escapeHTML(firstLesson.type || '')}</div>
+                <div class="cal-room">🚪${escapeHTML(firstLesson.room || '')}</div>
             `;
             div.appendChild(lessonInfo);
         }
@@ -467,7 +474,7 @@ function renderHistory() {
         <div class="history-update">
             <div class="history-date">🕐 Последнее обновление: ${changelogData.date}</div>
             <ul class="history-changes">
-                ${changelogData.changes.map(change => `<li>${change}</li>`).join('')}
+                ${changelogData.changes.map(change => `<li>${escapeHTML(change)}</li>`).join('')}
             </ul>
         </div>
     `;
@@ -538,6 +545,7 @@ function openCalendar() {
 
 function closeCalendar() {
     document.getElementById('calendarPanel').classList.remove('active');
+    document.getElementById('calendarBtn').classList.remove('active');
     document.getElementById('overlay').classList.remove('active');
 }
 
@@ -549,6 +557,7 @@ function openHistory() {
 
 function closeHistory() {
     document.getElementById('historyPanel').classList.remove('active');
+    document.getElementById('historyBtn').classList.remove('active');
     document.getElementById('overlay').classList.remove('active');
 }
 
